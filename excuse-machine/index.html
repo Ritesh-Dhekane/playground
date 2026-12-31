@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Excuse Generator 3000</title>
+  <meta name="description" content="Pull the lever of a fairground machine and get a gloriously silly excuse in English or Marathi." />
+  <script type="module" crossorigin src="/playground/assets/index-D45F1zsr.js"></script>
+  <link rel="modulepreload" crossorigin href="/playground/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="stylesheet" crossorigin href="/playground/assets/index-6f0q-l-Q.css">
+  <link rel="stylesheet" crossorigin href="/playground/assets/latin-400-BLF8Dk8g.css">
+  <link rel="stylesheet" crossorigin href="/playground/assets/latin-400-DA8GbC4N.css">
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <main>
+    <div class="sign">
+      <div class="bulbs" aria-hidden="true"></div>
+      <h1>Excuse Generator <span>3000</span></h1>
+    </div>
+    <div class="row">
+      <fieldset><legend class="sr">Language</legend>
+        <label><input type="radio" name="lang" value="en" checked /><span>English</span></label>
+        <label><input type="radio" name="lang" value="mr" /><span lang="mr">मराठी</span></label>
+      </fieldset>
+      <label class="sr" for="situation">Situation</label>
+      <select id="situation"></select>
+    </div>
+    <div class="machine">
+      <div class="reels" aria-hidden="true">
+        <figure><figcaption>WHO</figcaption><div class="window"><ul></ul></div></figure>
+        <figure><figcaption>WHAT</figcaption><div class="window"><ul></ul></div></figure>
+        <figure><figcaption>SO THEN</figcaption><div class="window"><ul></ul></div></figure>
+      </div>
+      <div class="lever">
+        <div class="slot"></div>
+        <div class="arm"></div>
+        <button id="pull" aria-label="Pull the lever (Space)"></button>
+      </div>
+    </div>
+    <output id="out" aria-live="polite">Pull the lever. Your alibi awaits.</output>
+    <div class="meter">
+      <svg viewBox="0 0 200 112" aria-hidden="true"><path d="M14 104a86 86 0 01172 0" fill="none" stroke="#3b1d0e" stroke-width="20"/><path d="M14 104a86 86 0 01172 0" fill="none" stroke="#f3e2b3" stroke-width="12" stroke-dasharray="3 6"/><g id="needle"><path d="M97 104l3-80 3 80z" fill="#a8231c"/></g><circle cx="100" cy="104" r="8" fill="#e8b84a"/></svg>
+      <div><p id="verdict">Believability-o-meter</p><p id="daily"></p></div>
+    </div>
+    <div class="row">
+      <button id="copy">Copy</button><button id="share">Share link</button><button id="poster">Save poster</button>
+      <button id="mute" aria-pressed="false">Mute</button><button popovertarget="about" aria-label="About">i</button>
+    </div>
+    <p id="status" role="status">Drag the red knob down, or press Space.</p>
+  </main>
+  <div id="about" popover>
+    <p><a href="https://ritesh-dhekane.github.io/fun">Vibe coded by Ritesh</a></p>
+    <p>Animation by Motion. Type: Rye and Yatra One (Open Font License). All excuses are fiction and any goat is innocent.</p>
+    <button popovertarget="about" popovertargetaction="hide">Close</button>
+  </div>
+</body>
+</html>

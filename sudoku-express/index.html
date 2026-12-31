@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sudoku Express</title>
+    <meta name="description" content="Real Sudoku on a railway map: every line you finish gets a train." />
+    <meta name="theme-color" content="#f3c318" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f3c318'/><path d='M9 4v24M23 4v24M9 9h14M9 16h14M9 23h14' stroke='%23141414' stroke-width='3'/></svg>" />
+    <script type="module" crossorigin src="/playground/assets/index-BypBs1lD.js"></script>
+    <link rel="modulepreload" crossorigin href="/playground/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="stylesheet" crossorigin href="/playground/assets/index-CcE5rQAq.css">
+    <meta name="robots" content="noindex">
+  </head>
+  <body>
+    <header>
+      <p class="sign"><span lang="hi">सुडोकू</span> <span>Platform 9×9</span></p>
+      <h1>Sudoku Express</h1>
+      <p class="sub">Finish a row, column or box and a train runs through it.</p>
+    </header>
+    <main>
+      <div class="side">
+      <section class="ticket" aria-label="Choose a journey">
+        <button id="daily">Today's train</button>
+        <div id="levels" role="group" aria-label="New puzzle by difficulty"></div>
+      </section>
+      <p class="timetable"><span id="name"></span><span id="lines"></span><button id="clock" aria-label="Timer, press to hide or show"></button></p>
+      </div>
+      <div class="map">
+        <div id="board" role="grid" aria-label="Sudoku board"></div>
+        <svg id="rails" viewBox="0 0 90 90" aria-hidden="true"></svg>
+      </div>
+      <div class="side">
+      <p id="say" role="status"></p>
+      <div id="pad" role="group" aria-label="Digits"></div>
+      <div class="tools">
+        <button id="notes" aria-pressed="false">Notes <kbd>N</kbd></button>
+        <button id="undo">Undo <kbd>Z</kbd></button>
+        <button id="redo">Redo <kbd>Y</kbd></button>
+        <button id="erase">Erase</button>
+        <button id="hint">Ask the guard <kbd>H</kbd></button>
+        <button id="check" aria-pressed="false">Check mistakes</button>
+        <button id="share">Share puzzle</button>
+        <button id="mute" aria-pressed="false">Mute</button>
+      </div>
+      </div>
+    </main>
+    <footer><a href="https://ritesh-dhekane.github.io/fun">Vibe coded by Ritesh</a> · Type: Barlow Condensed, IBM Plex Mono (OFL)</footer>
+  </body>
+</html>

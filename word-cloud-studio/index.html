@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#efe9dc">
+<meta name="description" content="Turn any text or Wikipedia topic, in English or Marathi, into a typographic poster. Export PNG or SVG.">
+<title>Word Cloud Studio</title>
+  <script type="module" crossorigin src="/playground/assets/index-Ddqh-uUy.js"></script>
+  <link rel="modulepreload" crossorigin href="/playground/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="stylesheet" crossorigin href="/playground/assets/index-OOLC3DHY.css">
+  <link rel="stylesheet" crossorigin href="/playground/assets/900-BbDrYjJW.css">
+  <link rel="stylesheet" crossorigin href="/playground/assets/index-xtXJVGeu.css">
+  <link rel="stylesheet" crossorigin href="/playground/assets/400-italic-DRFBsxWl.css">
+  <meta name="robots" content="noindex">
+</head>
+<body>
+<header><h1>Word Cloud <em>Studio</em></h1><p>Specimen No. <span id="no">1</span></p></header>
+<main>
+  <figure>
+    <canvas id="cloud" role="img" aria-label="Word cloud"></canvas>
+    <div id="quiz" class="line" role="group" aria-label="Guess the topic"><button type="button" id="guess">Play: guess the topic</button></div>
+    <p id="status" role="status">Setting type...</p>
+  </figure>
+  <form id="panel" onsubmit="return false">
+    <p id="hint">Click a word on the poster to strike it out.</p>
+    <fieldset><legend>Your words</legend>
+      <textarea id="text" rows="4" placeholder="Paste any text, in English or Marathi" aria-label="Your text"></textarea>
+      <button type="button" id="make">Set my text</button>
+      <div class="line">
+        <input id="topic" type="search" placeholder="Wikipedia topic" aria-label="Wikipedia topic">
+        <select id="lang" aria-label="Wikipedia language"><option value="en">English</option><option value="mr">मराठी</option></select>
+        <button type="button" id="wiki">Fetch</button>
+      </div>
+      <small>Your text stays on this device. Only the topic you fetch is sent, to wikipedia.org.</small>
+      <div class="line"><button type="button" data-sample="en">English sample</button><button type="button" data-sample="mr">मराठी नमुना</button></div>
+    </fieldset>
+    <fieldset><legend>Design</legend>
+      <label>Shape <select id="shape"></select></label>
+      <label>Letter or word <input id="letter" maxlength="4" value="अ"></label>
+      <label>Ink <select id="palette"></select></label>
+      <label>Type <select id="font"></select></label>
+      <label>Tilt <select id="tilt"><option value="0">All level</option><option value="1" selected>Level and upright</option><option value="2">Gentle lean</option><option value="3">Diagonal</option></select></label>
+      <label>Words <input id="limit" type="range" min="10" max="250" value="120"></label>
+      <label class="check"><input id="fill" type="checkbox" checked> Repeat words to fill the shape</label>
+      <label class="check"><input id="common" type="checkbox" checked> Skip common words (the, आहे)</label>
+      <label>Also skip <input id="stop" placeholder="word, another word"></label>
+    </fieldset>
+    <div class="line">
+      <button type="button" id="again">Shuffle layout</button>
+      <button type="button" id="undo" disabled>Restore word</button>
+      <button type="button" id="png">Save PNG</button>
+      <button type="button" id="svg">Save SVG</button>
+    </div>
+  </form>
+</main>
+<footer><a href="https://ritesh-dhekane.github.io/fun">Vibe coded by Ritesh</a><span>Text from Wikipedia is CC BY-SA 4.0. Type: Fraunces, Alfa Slab One, Baloo 2, Yatra One, IM Fell English.</span></footer>
+</body>
+</html>

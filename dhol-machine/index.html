@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a0f0a">
+<meta name="description" content="A dhol-tasha drum machine in your browser. Every sound is synthesised. Tap, record, share and export loops.">
+<title>Dhol Machine</title>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/playground/assets/alfa-slab-one-latin-400-normal-xZI0l6MJ.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/playground/assets/yatra-one-devanagari-400-normal-wNRsrWU8.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/playground/assets/yatra-one-latin-400-normal-DDZmxrvn.woff2">
+  <script type="module" crossorigin src="/playground/assets/index-Cls8cSzZ.js"></script>
+  <link rel="modulepreload" crossorigin href="/playground/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="stylesheet" crossorigin href="/playground/assets/index-CJgOFEzd.css">
+  <link rel="stylesheet" crossorigin href="/playground/assets/index-xtXJVGeu.css">
+  <meta name="robots" content="noindex">
+</head>
+<body>
+<header>
+  <h1><span lang="mr">ढोल</span> <span class="en">Machine</span></h1>
+  <p id="hint">Press play, then hit the pads or keys A to H</p>
+</header>
+<main>
+  <section class="stage">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <button id="play" aria-pressed="false">Play</button>
+  </section>
+  <section class="pads" id="pads" aria-label="Tap pads"></section>
+  <section class="controls" aria-label="Transport">
+    <label>Groove <select id="preset"></select></label>
+    <label>Tempo <output id="tempoOut"></output><input id="tempo" type="range" min="50" max="180"></label>
+    <label>Swing <output id="swingOut"></output><input id="swing" type="range" min="0" max="60"></label>
+    <div class="btns">
+      <button id="rec" aria-pressed="false">Record taps</button>
+      <button id="undo" disabled>Undo</button>
+      <button id="clear">Clear</button>
+      <button id="share">Share link</button>
+      <button id="wav">Save WAV</button>
+      <button id="sound" aria-pressed="false">Mute all</button>
+    </div>
+  </section>
+  <section class="game" aria-label="Copy the groove">
+    <button id="dare">Copy the groove</button>
+    <button id="hear" hidden>Hear it again</button>
+    <button id="check" hidden>Check my copy</button>
+    <span id="best"></span>
+  </section>
+  <section id="grid" aria-label="Pattern. Each step cycles off, hit, accent."></section>
+  <p id="status" role="status"></p>
+</main>
+<footer><a href="https://ritesh-dhekane.github.io/fun">Vibe coded by Ritesh</a><span>Sound: Tone.js, all synthesised. Type: Alfa Slab One, Yatra One, Baloo 2.</span></footer>
+</body>
+</html>

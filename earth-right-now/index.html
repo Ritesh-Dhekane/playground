@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="A quiet globe showing the last day of earthquakes and where the space station is now." />
+  <title>Earth Right Now</title>
+  <script type="module" crossorigin src="/playground/assets/index-CYUTEY6U.js"></script>
+  <link rel="modulepreload" crossorigin href="/playground/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/playground/assets/three.module-CAdJad9b.js">
+  <link rel="stylesheet" crossorigin href="/playground/assets/index-osuSiKMi.css">
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <header>
+    <h1>Earth Right Now</h1>
+    <p id="status" role="status">Loading the last 24 hours...</p>
+  </header>
+  <main>
+    <canvas id="view" tabindex="0" aria-label="Globe of recent earthquakes. Arrow keys turn it, plus and minus zoom. The list button gives the same events as text."></canvas>
+    <p id="hint" aria-hidden="true">Drag to turn. Tap a circle for details.</p>
+  </main>
+  <aside aria-label="Readings">
+    <section id="play-card">
+      <h2>Where on Earth?</h2>
+      <p>Five places. Spin, drop a pin, see how close you get.</p>
+      <div class="buttons"><button id="daily" class="go">Play today's five</button><button id="random">Random round</button></div>
+    </section>
+    <section id="game" aria-live="polite" hidden>
+      <h2 id="round"></h2>
+      <p id="goal"></p>
+      <p id="result"></p>
+      <div class="buttons"><button id="lock" class="go">Lock it in</button><button id="brag" hidden>Copy result</button><button id="quit">Back to today's Earth</button></div>
+    </section>
+    <section id="card" aria-live="polite" hidden>
+      <h2 id="mag"></h2>
+      <p id="place"></p>
+      <dl><dt>Depth</dt><dd id="depth"></dd><dt>Time</dt><dd id="when"></dd><dt>Position</dt><dd id="pos"></dd></dl>
+      <p><a id="more" target="_blank" rel="noopener">USGS event page</a> <button id="close">Close</button></p>
+    </section>
+    <section id="station">
+      <h2>Space station</h2>
+      <dl><dt>Position</dt><dd id="issPos">waiting</dd><dt>Altitude</dt><dd id="issAlt">&ndash;</dd><dt>Speed</dt><dd id="issVel">&ndash;</dd></dl>
+      <button id="follow">Show on globe</button>
+    </section>
+    <p class="key"><span class="s">under 70 km</span><span class="m">70 to 300 km</span><span class="d">over 300 km deep</span></p>
+    <div class="buttons explore">
+      <button id="near">Nearest to me</button>
+      <button popovertarget="list">List events</button>
+      <button id="feed" aria-pressed="false">Include under M2.5</button>
+      <button id="reset">Reset view</button>
+    </div>
+    <div class="buttons tools">
+      <button id="share">Copy link</button>
+      <button id="save">Save image</button>
+      <button id="theme" aria-pressed="false">Dark</button>
+      <button popovertarget="about">About</button>
+    </div>
+    <p id="note" role="status"></p>
+  </aside>
+  <footer>
+    <button id="play">Replay</button>
+    <div id="scrub">
+      <canvas id="strip" aria-hidden="true"></canvas>
+      <input id="time" type="range" min="0" max="1440" value="1440" step="1" aria-label="Time in the last 24 hours" />
+    </div>
+    <output id="clock" for="time"></output>
+  </footer>
+  <div id="list" popover>
+    <h2>Events, strongest first</h2>
+    <ol id="events"></ol>
+    <button popovertarget="list" popovertargetaction="hide">Close</button>
+  </div>
+  <div id="about" popover>
+    <p><a href="https://ritesh-dhekane.github.io/fun">Vibe coded by Ritesh</a></p>
+    <p>Earthquakes: <a href="https://earthquake.usgs.gov/earthquakes/feed/">USGS Earthquake Hazards Program</a>. Space station: <a href="https://wheretheiss.at/">wheretheiss.at</a>. Coastlines: <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a> 110m (public domain) via world-atlas (ISC). Built with Three.js and topojson-client. Type: IBM Plex (SIL OFL).</p>
+    <p>This is a record of what has been measured, not a forecast or a warning service. Follow your local authorities.</p>
+    <button popovertarget="about" popovertargetaction="hide">Close</button>
+  </div>
+</body>
+</html>

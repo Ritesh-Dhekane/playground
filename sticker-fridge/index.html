@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sticker Fridge</title>
+  <meta name="description" content="A fridge door from a warm Indian kitchen: stick magnets, write notes, rearrange, save a picture." />
+  <script type="module" crossorigin src="/playground/assets/index-gW13sysK.js"></script>
+  <link rel="modulepreload" crossorigin href="/playground/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="stylesheet" crossorigin href="/playground/assets/index-BhHnN_A-.css">
+  <link rel="stylesheet" crossorigin href="/playground/assets/devanagari-800-3JZHUnNz.css">
+  <link rel="stylesheet" crossorigin href="/playground/assets/latin-800-ykcVxpmf.css">
+  <link rel="stylesheet" crossorigin href="/playground/assets/latin-400-DzTS7CZM.css">
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <main id="kitchen">
+    <h1>Sticker Fridge</h1>
+    <div id="fridge">
+      <div id="inside" inert>
+        <div class="shelf"><span></span><span></span><p>लोणचं<br>pickle jar</p></div>
+        <div class="shelf"><button id="tub">ICE CREAM<br><small>butterscotch</small></button></div>
+        <div class="shelf"><p id="reveal">दार लवकर बंद करा!<br>Shut the door, the cold is escaping.</p></div>
+      </div>
+      <div id="door">
+        <div id="board" aria-label="Fridge door"></div>
+        <button id="handle" aria-expanded="false" aria-label="Open the fridge door"></button>
+        <button id="knob" type="button" hidden tabindex="0" aria-label="Turn and resize: arrow keys">↻</button>
+        <p id="hint">Peel something off and move it.</p>
+      </div>
+    </div>
+    <aside>
+      <div id="tray" role="group" aria-label="Stick something new"></div>
+      <form id="spell">
+        <label class="sr" for="word">Alphabet magnets to add</label>
+        <input id="word" maxlength="12" placeholder="Spell: आई, HOME…" autocomplete="off" />
+        <button>Add letters</button>
+      </form>
+      <div class="bar" role="toolbar" aria-label="Selected item">
+        <button data-act="left" aria-label="Turn left">⟲</button><button data-act="right" aria-label="Turn right">⟳</button>
+        <button data-act="small" aria-label="Smaller">−</button><button data-act="big" aria-label="Bigger">+</button>
+        <button data-act="up">Front</button><button data-act="down">Back</button>
+        <button data-act="write">Write</button><button data-act="del">Peel off</button>
+      </div>
+      <div class="bar">
+        <button id="undo">Undo</button><button id="reset">Start over</button><button id="save">Save PNG</button>
+        <button id="mute" aria-pressed="false">Mute</button><button popovertarget="about" aria-label="About and keys">i</button>
+      </div>
+      <p id="secrets" title="Some pieces like being next to each other"></p>
+      <p id="status" role="status"></p>
+    </aside>
+  </main>
+  <dialog id="writer" closedby="any">
+    <form method="dialog">
+      <label for="note">What should the note say?</label>
+      <textarea id="note" maxlength="90" rows="4"></textarea>
+      <button value="ok">Stick it</button> <button value="" formnovalidate>Cancel</button>
+    </form>
+  </dialog>
+  <div id="about" popover>
+    <p><strong>Keys:</strong> Tab to an item. Arrows move, [ ] turn, + − resize, PageUp / PageDown layer, Enter writes, Delete peels off, Ctrl+Z undoes.</p>
+    <p>Everything is saved only on this device.</p>
+    <p><a href="https://ritesh-dhekane.github.io/fun">Vibe coded by Ritesh</a></p>
+    <p>Drag by GSAP Draggable. Type: Kalam and Baloo 2 (Open Font License). Art drawn for this page.</p>
+    <button popovertarget="about" popovertargetaction="hide">Close</button>
+  </div>
+</body>
+</html>

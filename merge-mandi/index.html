@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Merge Mandi</title>
+    <meta name="description" content="Slide and merge sabzi from a humble pea to the Golden Mango." />
+    <meta name="theme-color" content="#14604f" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='18' r='12' fill='%23e23b26'/><path d='M16 6l-6-3 4 7 4-1z' fill='%233f8f2c'/></svg>" />
+    <script type="module" crossorigin src="/playground/assets/index-9Ms0goJV.js"></script>
+    <link rel="modulepreload" crossorigin href="/playground/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="stylesheet" crossorigin href="/playground/assets/index-DVotCtZi.css">
+    <link rel="stylesheet" crossorigin href="/playground/assets/latin-400-DA8GbC4N.css">
+    <link rel="stylesheet" crossorigin href="/playground/assets/latin-800-ykcVxpmf.css">
+    <meta name="robots" content="noindex">
+  </head>
+  <body>
+    <header>
+      <h1>Merge <span>Mandi</span></h1>
+      <dl><div><dt>Today's earnings</dt><dd id="score">0</dd></div><div><dt>Best</dt><dd id="best">0</dd></div></dl>
+    </header>
+    <main>
+      <p id="vendor" role="status"></p>
+      <div id="crate" tabindex="0" role="application" aria-label="Mandi board. Use arrow keys to slide." aria-describedby="spoken"><div id="board" aria-hidden="true"></div></div>
+      <p id="spoken" class="sr" aria-live="polite"></p>
+      <div class="swipes" role="group" aria-label="Slide">
+        <button data-dir="left" aria-label="Slide left">←</button><button data-dir="up" aria-label="Slide up">↑</button><button data-dir="down" aria-label="Slide down">↓</button><button data-dir="right" aria-label="Slide right">→</button>
+      </div>
+      <div class="powers">
+        <button id="undo">Take back <b></b></button>
+        <button id="chop" aria-pressed="false">Chop one <b></b></button>
+        <button id="shake">Shake basket <b></b></button>
+        <button id="new">New day</button>
+        <button id="save">Save price board</button>
+        <button id="mute" aria-pressed="false">Mute</button>
+      </div>
+      <p class="hint">Swipe or use arrows. Two alike make the next sabzi.</p>
+      <ol id="ladder" aria-label="Price list"></ol>
+    </main>
+    <dialog id="news" aria-labelledby="news-title">
+      <div id="news-art"></div>
+      <h2 id="news-title"></h2>
+      <p id="news-text"></p>
+      <form method="dialog"><button>Carry on</button></form>
+    </dialog>
+    <footer><a href="https://ritesh-dhekane.github.io/fun">Vibe coded by Ritesh</a> · Type: Yatra One, Baloo 2 (OFL)</footer>
+  </body>
+</html>

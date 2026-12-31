@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Make a tiny handmade planet, paint it, and share it." />
+  <title>Pocket Planet</title>
+  <script type="module" crossorigin src="/playground/assets/index-2bKRPrW7.js"></script>
+  <link rel="modulepreload" crossorigin href="/playground/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/playground/assets/three.module-CAdJad9b.js">
+  <link rel="stylesheet" crossorigin href="/playground/assets/index-DmpMuFHs.css">
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <main>
+    <h1>Pocket Planet</h1>
+    <section id="stage">
+      <canvas id="view" tabindex="0" aria-label="Your planet. Arrow keys spin it, Enter uses the chosen tool on the middle."></canvas>
+      <p id="hint" aria-hidden="true">Drag to spin. Tap to plant. Change the planet and see who moves in.</p>
+    </section>
+    <section id="desk" aria-label="Planet workbench">
+      <div class="row">
+        <input id="name" maxlength="24" aria-label="Planet name" autocomplete="off" />
+        <button id="surprise" class="big">Surprise me</button>
+      </div>
+      <div class="row tools" role="group" aria-label="Tap tool">
+        <button data-tool="s" aria-pressed="true">Spin</button>
+        <button data-tool="p" aria-pressed="false">Plant</button>
+        <button data-tool="u" aria-pressed="false">Raise</button>
+        <button data-tool="d" aria-pressed="false">Dig</button>
+        </div>
+      <div id="sliders"></div>
+      <div class="row">
+        <button id="night" aria-pressed="false">Night</button>
+        <button id="rings" aria-pressed="false">Rings</button>
+        <button id="moons">Moons: 0</button>
+        <button id="undo">Undo</button>
+      </div>
+      <div class="row">
+        <button id="share">Copy link</button>
+        <button id="save">Save picture</button>
+        <button popovertarget="about" aria-label="About and credits">?</button>
+      </div>
+      <button id="albumButton" popovertarget="album">Album</button>
+      <p id="status" role="status"></p>
+    </section>
+  </main>
+  <div id="album" popover>
+    <h2>Visitors to your planets</h2>
+    <ul id="entries"></ul>
+    <button popovertarget="album" popovertargetaction="hide">Close</button>
+  </div>
+  <div id="about" popover>
+    <p><a href="https://ritesh-dhekane.github.io/fun">Vibe coded by Ritesh</a></p>
+    <p>Built with Three.js. Lettering: Gaegu by Ji Sung Kim (SIL OFL). Everything is generated on your device.</p>
+    <button popovertarget="about" popovertargetaction="hide">Close</button>
+  </div>
+</body>
+</html>

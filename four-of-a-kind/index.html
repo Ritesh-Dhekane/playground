@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Four of a Kind</title>
+    <meta name="description" content="Sort sixteen words into four hidden groups. Matchbox labels for winners." />
+    <meta name="theme-color" content="#e2321f" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23e2321f'/><path d='M4 4h11v11H4zM17 4h11v11H17zM4 17h11v11H4zM17 17h11v11H17z' fill='%23ffd21f'/></svg>" />
+    <script type="module" crossorigin src="/playground/assets/index-C6y8_uln.js"></script>
+    <link rel="modulepreload" crossorigin href="/playground/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="stylesheet" crossorigin href="/playground/assets/index-C-DjOtcq.css">
+    <link rel="stylesheet" crossorigin href="/playground/assets/latin-400-8TvmeUS7.css">
+    <link rel="stylesheet" crossorigin href="/playground/assets/latin-400-BLF8Dk8g.css">
+    <meta name="robots" content="noindex">
+  </head>
+  <body>
+    <header>
+      <p>Superior quality · 16 sticks</p>
+      <h1>Four <small>of a</small> Kind</h1>
+      <p>Find the four hidden families.</p>
+    </header>
+    <main>
+      <p class="bar"><span id="title"></span> <button id="daily">Today</button> <button popovertarget="archive">All boxes</button> <button id="mute" aria-pressed="false">Mute</button></p>
+      <div id="solved"></div>
+      <div id="tiles" role="group" aria-label="Words, pick four that belong together"></div>
+      <p id="say" role="status"></p>
+      <p id="lives"></p>
+      <div class="actions">
+        <button id="shuffle">Shuffle</button>
+        <button id="clear">Deselect</button>
+        <button id="submit">Strike!</button>
+        <button id="share" hidden>Share result</button>
+        <button id="again" hidden>Replay box</button>
+      </div>
+      <div id="archive" popover><h2>All boxes</h2><div id="list"></div><button popovertarget="archive" popovertargetaction="hide">Close</button></div>
+    </main>
+    <footer><a href="https://ritesh-dhekane.github.io/fun">Vibe coded by Ritesh</a> · Type: Alfa Slab One, Rye (OFL)</footer>
+  </body>
+</html>

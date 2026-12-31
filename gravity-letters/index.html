@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Gravity Letters</title>
+  <meta name="description" content="Type words in English or Marathi and they drop as heavy blocks of type you can throw and stack." />
+  <script type="module" crossorigin src="/playground/assets/index--C3U0FOF.js"></script>
+  <link rel="modulepreload" crossorigin href="/playground/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/playground/assets/_commonjsHelpers-Cpj98o6Y.js">
+  <link rel="stylesheet" crossorigin href="/playground/assets/index-C9gqhxrg.css">
+  <link rel="stylesheet" crossorigin href="/playground/assets/latin-400-8TvmeUS7.css">
+  <link rel="stylesheet" crossorigin href="/playground/assets/devanagari-800-3JZHUnNz.css">
+  <link rel="stylesheet" crossorigin href="/playground/assets/latin-800-ykcVxpmf.css">
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <main>
+  <canvas id="stage" role="img" aria-label="Printer's bench with loose letters"></canvas>
+  <header>
+    <h1>Gravity Letters</h1>
+    <form id="form">
+      <label class="sr" for="text">Words to drop (English or मराठी)</label>
+      <input id="text" autocomplete="off" maxlength="60" placeholder="Type, then Enter…" />
+      <button>Drop</button>
+    </form>
+    <div class="bar" role="toolbar" aria-label="Bench tools">
+      <fieldset>
+        <legend class="sr">Material for new letters</legend>
+        <label><input type="radio" name="mat" value="wood" checked /><span>Wood</span></label>
+        <label><input type="radio" name="mat" value="rubber" /><span>Rubber</span></label>
+        <label><input type="radio" name="mat" value="ice" /><span>Ice</span></label>
+      </fieldset>
+      <button id="shake">Shake</button>
+      <button id="slow" aria-pressed="false">Slow-mo</button>
+      <button id="undo">Undo</button>
+      <button id="clear">Clear</button>
+      <button id="tilt" hidden>Tilt</button>
+      <button popovertarget="more" aria-label="More: save, share, sound, about">•••</button>
+    </div>
+    <div id="more" popover>
+      <button id="save">Save PNG</button>
+      <button id="share">Share link</button>
+      <button id="mute" aria-pressed="false">Mute</button>
+      <button popovertarget="about">About</button>
+    </div>
+    <p id="score" title="Stack letters as high as you can"></p>
+  </header>
+  <p id="hint">Grab a letter. How high can you stack?</p>
+  <p id="status" role="status"></p>
+  </main>
+  <div id="about" popover>
+    <p><a href="https://ritesh-dhekane.github.io/fun">Vibe coded by Ritesh</a></p>
+    <p>Physics by Matter.js. Type: Alfa Slab One and Baloo 2 (Open Font License). What you type stays on your device; it only travels if you share the link.</p>
+    <button popovertarget="about" popovertargetaction="hide">Close</button>
+  </div>
+</body>
+</html>

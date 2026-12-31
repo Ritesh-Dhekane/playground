@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1018">
+<meta name="description" content="Hot vada pav, a rainy old Pune lane, one thumb. Hold to ride, let go to stop.">
+<title>One More Delivery</title>
+  <script type="module" crossorigin src="/playground/assets/index-BAA9-CaC.js"></script>
+  <link rel="modulepreload" crossorigin href="/playground/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="stylesheet" crossorigin href="/playground/assets/index-Cm2OiAFr.css">
+  <meta name="robots" content="noindex">
+</head>
+<body>
+<main>
+<canvas id="game" tabindex="0" aria-label="Delivery lane. Hold to ride, release to stop, slide to steer. Keys: hold space, steer with left and right arrows."></canvas>
+
+<header id="hud" hidden>
+  <div><small>Score</small><b id="score">0</b></div>
+  <div class="heat"><small>Vada pav heat</small><meter id="heat" min="0" max="1" low="0.25" high="0.55" optimum="1" value="1"></meter></div>
+  <div><small>Spills left</small><b id="lives">3</b></div>
+</header>
+<button id="mute" aria-pressed="false">Sound on</button>
+<p id="msg" role="status"></p>
+
+<section id="start">
+  <p class="shop">जोशी स्नॅक्स · night shift</p>
+  <h1>One More<br>Delivery</h1>
+  <p><b>Hold</b> to ride. <b>Let go</b> to stop. <b>Slide</b> to steer.</p>
+  <button id="go">Start the shift</button>
+  <p class="day" id="day"></p>
+  <button class="link" popovertarget="about">About</button>
+</section>
+
+<section id="over" hidden aria-labelledby="overH">
+  <h2 id="overH">Shift over</h2>
+  <p id="why"></p>
+  <dl id="receipt"></dl>
+  <button id="again">One more delivery</button>
+  <div><button id="share" class="quiet">Share score</button> <button id="card" class="quiet">Save result card</button></div>
+</section>
+
+<div id="about" popover>
+  <p><a href="https://ritesh-dhekane.github.io/fun">Vibe coded by Ritesh</a></p>
+  <p>Same lane for everyone each day, so compare scores with friends. All names and shops are made up.</p>
+  <p>Type: Yatra One and IBM Plex Mono (OFL). All sound is synthesised in your browser.</p>
+</div>
+</main>
+</body>
+</html>

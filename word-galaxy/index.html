@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Type a word and watch related words gather around it like stars on an old chart." />
+  <title>Word Galaxy</title>
+  <script type="module" crossorigin src="/playground/assets/index-Dwx7KVJn.js"></script>
+  <link rel="modulepreload" crossorigin href="/playground/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/playground/assets/three.module-CAdJad9b.js">
+  <link rel="stylesheet" crossorigin href="/playground/assets/index-DWdv4gez.css">
+  <link rel="stylesheet" crossorigin href="/playground/assets/400-italic-DRFBsxWl.css">
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <header>
+    <h1>Word Galaxy</h1>
+    <form id="search" role="search">
+      <input id="q" type="search" maxlength="30" placeholder="a word..." aria-label="Word to chart" autocomplete="off" enterkeyhint="search" />
+      <button>Chart it</button>
+    </form>
+    <div id="voyagebar" hidden><p>Sail to <strong id="target"></strong> <span id="score"></span></p><button id="another">Another</button><button id="leave">Free sailing</button></div>
+    <nav aria-label="Trail"><button id="back">Back</button><ol id="trail"></ol></nav>
+  </header>
+  <main>
+    <canvas id="view" aria-hidden="true"></canvas>
+    <div id="stars" role="group" aria-label="Related words. The nearer the star, the closer the meaning."></div>
+    <p id="hint" aria-hidden="true">Touch a star to sail there.</p>
+  </main>
+  <footer>
+    <p id="status" role="status"></p>
+    <button id="play">Voyage</button>
+    <button id="listButton" popovertarget="list">List</button>
+    <button id="save">Save chart</button>
+    <button id="share">Copy link</button>
+    <button popovertarget="about" aria-label="About and credits">?</button>
+  </footer>
+  <div id="list" popover>
+    <h2 id="listTitle"></h2>
+    <ol id="words"></ol>
+    <button popovertarget="list" popovertargetaction="hide">Close</button>
+  </div>
+  <div id="arrived" popover>
+    <h2 id="verdict"></h2>
+    <p id="route"></p>
+    <button id="brag">Copy result</button>
+    <button id="next">Another voyage</button>
+    <button popovertarget="arrived" popovertargetaction="hide">Close</button>
+  </div>
+  <div id="about" popover>
+    <p><a href="https://ritesh-dhekane.github.io/fun">Vibe coded by Ritesh</a></p>
+    <p>Only the word you chart is sent, to the <a href="https://www.datamuse.com/api/">Datamuse API</a>, which supplies the related words. Built with Three.js. Type: IM Fell English by Igino Marini (SIL OFL).</p>
+    <button popovertarget="about" popovertargetaction="hide">Close</button>
+  </div>
+</body>
+</html>

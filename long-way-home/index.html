@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b3550">
+<meta name="description" content="A small car, a dog and an endless monsoon road. No timer, no score, nowhere to be.">
+<title>Long Way Home</title>
+  <script type="module" crossorigin src="/playground/assets/index-DjZigCPn.js"></script>
+  <link rel="modulepreload" crossorigin href="/playground/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/playground/assets/three.module-CAdJad9b.js">
+  <link rel="stylesheet" crossorigin href="/playground/assets/index-BEkdehrI.css">
+  <meta name="robots" content="noindex">
+</head>
+<body>
+<main>
+<canvas id="view" aria-label="A small car driving through an endless hill and coast landscape"></canvas>
+
+<div id="title">
+  <p>a drive with nowhere to be</p>
+  <h1>Long Way<br>Home</h1>
+  <button id="start">Take the wheel</button>
+  <button id="watch" class="quiet">Just watch</button>
+</div>
+
+<div id="hud" hidden>
+  <nav aria-label="Car controls">
+    <button id="albumBtn">Album <b id="count">0/8</b></button>
+    <button id="radioBtn">Radio: off</button>
+    <button id="camBtn">View</button>
+    <button id="autoBtn" aria-pressed="false">Auto</button>
+    <button id="hornBtn">Horn</button>
+    <button id="photoBtn">Photo</button>
+    <button id="shareBtn">Share place</button>
+    <button id="muteBtn" aria-pressed="false">Mute</button>
+    <button popovertarget="about">About</button>
+  </nav>
+  <p id="toast" role="status"></p>
+  <button id="chai" hidden>Stop for a chai</button>
+  <div id="stick" role="application" aria-label="Drive pad. Push up to go, down to brake, sideways to steer."><i></i><span>go</span><span>brake</span></div>
+</div>
+
+<div id="photoBar" hidden>
+  <p>Drag to look around</p>
+  <button id="snap">Save postcard PNG</button>
+  <button id="photoDone" class="quiet">Back to the road</button>
+</div>
+
+<dialog id="album" aria-labelledby="albumH">
+  <h2 id="albumH">Postcards</h2>
+  <p>Places you find on the road end up here.</p>
+  <ul id="cards"></ul>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<div id="about" popover>
+  <p><a href="https://ritesh-dhekane.github.io/fun">Vibe coded by Ritesh</a></p>
+  <p>Keys: arrows or WASD drive, H horn, C view, R radio, P photo, T auto.</p>
+  <p>Built with three.js. Type: Fraunces by Undercase Type (OFL). All sound is synthesised in your browser.</p>
+  <p><a id="newRoad" href="./">Drive a new road</a></p>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c2430">
+<meta name="description" content="Hum, clap or whistle and watch ink paint your sound on handmade paper. Audio never leaves your device.">
+<title>Paint by Sound</title>
+  <script type="module" crossorigin src="/playground/assets/index-ByM75uqy.js"></script>
+  <link rel="modulepreload" crossorigin href="/playground/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/playground/assets/_commonjsHelpers-Cpj98o6Y.js">
+  <link rel="stylesheet" crossorigin href="/playground/assets/index-ejISctAO.css">
+  <link rel="stylesheet" crossorigin href="/playground/assets/900-BbDrYjJW.css">
+  <meta name="robots" content="noindex">
+</head>
+<body>
+<header>
+  <h1>Paint <i>by</i> Sound</h1>
+  <p id="hint">Hum, clap or whistle. Or play the keys below.</p>
+</header>
+<main>
+  <p id="brief"></p>
+  <div id="paper" role="img" aria-label="Your painting"></div>
+  <div class="bar">
+    <button id="mic" aria-pressed="false">Use microphone</button>
+    <button id="demo" aria-pressed="false">Play demo tune</button>
+    <span class="note">Audio is processed on your device. It is never recorded or sent.</span>
+  </div>
+  <p id="status" role="status"></p>
+  <div class="bar" id="keys" role="group" aria-label="Instrument: keys A to K paint notes, Space claps"></div>
+  <div class="bar">
+    <label>Loudness <input id="size" type="range" min="1" max="10" value="6"></label>
+    <div id="brushes" class="seg" role="group" aria-label="Brush"></div>
+    <button id="undo" disabled>Undo</button>
+    <button id="clear">Fresh sheet</button>
+    <button id="save">Save PNG</button>
+    <button id="mute" aria-pressed="false">Mute sound</button>
+  </div>
+</main>
+<footer><a href="https://ritesh-dhekane.github.io/fun">Vibe coded by Ritesh</a><span>Drawn with p5.js. Type: Fraunces.</span></footer>
+</body>
+</html>

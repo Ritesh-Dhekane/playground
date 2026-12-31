@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shabda · a word with your chai</title>
+    <meta name="description" content="Guess the word at the chai stall, in English or Marathi." />
+    <meta name="theme-color" content="#1d2b25" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231d2b25'/><path d='M9 8h14l-3 18h-8z' fill='%23c98a4b' stroke='%23fff' stroke-width='2'/></svg>" />
+    <script type="module" crossorigin src="/playground/assets/index-D8Tw7FwW.js"></script>
+    <link rel="modulepreload" crossorigin href="/playground/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="stylesheet" crossorigin href="/playground/assets/index-B8MsMqyE.css">
+    <link rel="stylesheet" crossorigin href="/playground/assets/latin-400-DzTS7CZM.css">
+    <meta name="robots" content="noindex">
+  </head>
+  <body>
+    <header>
+      <h1>Shabda <span lang="mr">शब्द</span></h1>
+      <p>One word, six sips.</p>
+    </header>
+    <nav aria-label="Game options">
+      <button data-lang="en">English</button>
+      <button data-lang="mr" lang="mr">मराठी</button>
+      <button id="daily">Today's word</button>
+      <button id="free">Practice</button>
+      <button id="hard" aria-pressed="false">Hard mode</button>
+      <button id="open-stats">Khata</button>
+      <button id="mute" aria-pressed="false">Mute</button>
+    </nav>
+    <main>
+      <section class="stall">
+        <svg id="glass" viewBox="0 0 60 80" role="img">
+          <path id="steam" d="M22 14q-6-6 0-12M32 12q-6-5 0-10M42 14q-6-6 0-12" />
+          <clipPath id="inside"><path d="M14 20h32l-5 54h-22z" /></clipPath>
+          <g clip-path="url(#inside)"><rect id="tea" x="0" y="20" width="60" height="56" /></g>
+          <path class="cup" d="M14 20h32l-5 54h-22zM22 34l2 36M30 34v36M38 34l-2 36" />
+        </svg>
+        <p id="say" role="status"></p>
+      </section>
+      <p id="mode"></p>
+      <div id="board"></div>
+      <p class="legend" id="legend"></p>
+      <form id="mr-form" hidden>
+        <label for="mr">Type a Marathi word</label>
+        <input id="mr" lang="mr" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        <button>Guess</button>
+        <small>Any well-formed word of the right length is accepted; there is no Marathi dictionary check.</small>
+      </form>
+      <div id="keys" role="group" aria-label="Keyboard"></div>
+      <div id="after" hidden>
+        <button id="share">Share grid</button>
+        <button id="next">Another cup</button>
+      </div>
+    </main>
+    <dialog id="stats" aria-labelledby="stats-title" closedby="any">
+      <h2 id="stats-title">Your khata</h2>
+      <div id="stats-body"></div>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+    <footer><a href="https://ritesh-dhekane.github.io/fun">Vibe coded by Ritesh</a> · Words: an-array-of-english-words (MIT), from the public-domain Letterpress list · Type: Gaegu, Kalam (OFL)</footer>
+  </body>
+</html>
