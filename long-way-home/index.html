@@ -7,10 +7,10 @@
 <meta name="description" content="A small car, a dog and a road: endless monsoon drives, or real streets with chai deliveries to do. Never a penalty.">
 <title>Long Way Home</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232b3550'/><rect x='5' y='15' width='22' height='8' rx='2' fill='%23f2b33d'/><rect x='9' y='10' width='13' height='6' rx='2' fill='%23f2b33d'/><circle cx='10' cy='24' r='3' fill='%23222'/><circle cx='22' cy='24' r='3' fill='%23222'/></svg>">
-  <script type="module" crossorigin src="/playground/assets/index-BLiWYtUA.js"></script>
+  <script type="module" crossorigin src="/playground/assets/index-CYR0OgTj.js"></script>
   <link rel="modulepreload" crossorigin href="/playground/assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="/playground/assets/three.module-2ZpUXVJh.js">
-  <link rel="stylesheet" crossorigin href="/playground/assets/index-BpLsuC6I.css">
+  <link rel="stylesheet" crossorigin href="/playground/assets/index-C6eXX_RO.css">
   <meta name="robots" content="noindex">
 </head>
 <body>
@@ -47,9 +47,12 @@
     <button id="rescue" hidden>Back to the road</button>
   </div>
   <div id="zone" aria-hidden="true"></div>
-  <i id="ring" aria-hidden="true"><u></u></i>
-  <button id="brakeBtn" class="pedal" aria-label="Brake">Brake</button>
-  <button id="gasBtn" class="pedal" aria-label="Gas">Gas</button>
+  <svg id="wheel" viewBox="0 0 100 100" aria-hidden="true">
+    <g fill="none" stroke-linecap="round"><path class="rim" d="M50 7a43 43 0 1 0 .01 0z"/><path class="spoke" d="M12 52H88M50 54V90"/><path class="mark" d="M43 7.6a43 43 0 0 1 14 0"/></g>
+    <circle class="hub" cx="50" cy="52" r="14"/>
+  </svg>
+  <button id="brakeBtn" class="pedal" aria-label="Brake"><span>Brake</span></button>
+  <button id="gasBtn" class="pedal" aria-label="Accelerator"><span>Accelerator</span></button>
 </div>
 
 <p id="osm" hidden><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Data from OpenStreetMap</a></p>
@@ -102,7 +105,7 @@
   </div>
   <fieldset id="controls">
     <legend>How you steer</legend>
-    <label><input type="radio" name="controls" value="thumb"> Thumb: slide on the left side, pedals on the right</label>
+    <label><input type="radio" name="controls" value="thumb"> Steering wheel on the left, pedals on the right</label>
     <label><input type="radio" name="controls" value="tilt"> Tilt: turn the phone like a wheel</label>
     <label><input type="radio" name="controls" value="auto"> Auto gas: you steer, the car keeps going</label>
     <p id="tiltRow" hidden><button id="calBtn">Calibrate tilt</button> <span id="tiltNote"></span></p>
