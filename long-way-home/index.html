@@ -2,14 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#2b3550">
-<meta name="description" content="A small car, a dog and an endless monsoon road. No timer, no score, nowhere to be.">
+<meta name="description" content="A small car, a dog and a road: endless monsoon drives, or real streets with chai deliveries to do. Never a penalty.">
 <title>Long Way Home</title>
-  <script type="module" crossorigin src="/playground/assets/index-DjZigCPn.js"></script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232b3550'/><rect x='5' y='15' width='22' height='8' rx='2' fill='%23f2b33d'/><rect x='9' y='10' width='13' height='6' rx='2' fill='%23f2b33d'/><circle cx='10' cy='24' r='3' fill='%23222'/><circle cx='22' cy='24' r='3' fill='%23222'/></svg>">
+  <script type="module" crossorigin src="/playground/assets/index-DG6ZFEXq.js"></script>
   <link rel="modulepreload" crossorigin href="/playground/assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="/playground/assets/three.module-CAdJad9b.js">
-  <link rel="stylesheet" crossorigin href="/playground/assets/index-BEkdehrI.css">
+  <link rel="modulepreload" crossorigin href="/playground/assets/three.module-2ZpUXVJh.js">
+  <link rel="stylesheet" crossorigin href="/playground/assets/index-CKP7VsuV.css">
   <meta name="robots" content="noindex">
 </head>
 <body>
@@ -21,23 +22,54 @@
   <h1>Long Way<br>Home</h1>
   <button id="start">Take the wheel</button>
   <button id="watch" class="quiet">Just watch</button>
+  <button id="realBtn" class="quiet">Real roads</button>
+  <p class="mode" id="modeLine">Relax is the calm endless road. Real roads has chai runs, coins and new rides.</p>
+  <p class="credit"><a href="https://ritesh-dhekane.github.io/fun">Vibe coded by Ritesh</a></p>
 </div>
 
 <div id="hud" hidden>
-  <nav aria-label="Car controls">
-    <button id="albumBtn">Album <b id="count">0/8</b></button>
-    <button id="radioBtn">Radio: off</button>
-    <button id="camBtn">View</button>
-    <button id="autoBtn" aria-pressed="false">Auto</button>
-    <button id="hornBtn">Horn</button>
-    <button id="photoBtn">Photo</button>
-    <button id="shareBtn">Share place</button>
-    <button id="muteBtn" aria-pressed="false">Mute</button>
-    <button popovertarget="about">About</button>
-  </nav>
+  <p id="speed" aria-label="Speed"><b id="kmh">0</b> <small>km/h</small></p>
+  <p id="street" aria-live="off" hidden></p>
+  <canvas id="mini" width="200" height="200" aria-label="Small map, turns with the car, north marked N" hidden></canvas>
+  <button id="menuBtn" aria-haspopup="dialog">Menu</button>
+  <p id="coins" aria-label="Coins" hidden><b id="coinN">0</b> coins</p>
+  <div id="run" hidden>
+    <i id="arrow" aria-hidden="true"></i>
+    <div id="runInfo"><b id="runT"></b><span id="runS"></span><small id="runD"></small></div>
+    <button id="runX" aria-label="Stop this run">×</button>
+    <div id="runEnd" hidden><button id="runGo" class="primary">Another chai run</button></div>
+  </div>
+  <button id="runBtn" hidden>Chai run</button>
+  <p id="guide" role="status" hidden><span id="guideT"></span> <button id="guideX">Skip</button></p>
   <p id="toast" role="status"></p>
-  <button id="chai" hidden>Stop for a chai</button>
-  <div id="stick" role="application" aria-label="Drive pad. Push up to go, down to brake, sideways to steer."><i></i><span>go</span><span>brake</span></div>
+  <div id="prompts">
+    <button id="chai" hidden>Stop for a chai</button>
+    <button id="rescue" hidden>Back to the road</button>
+  </div>
+  <div id="zone" aria-hidden="true"></div>
+  <i id="ring" aria-hidden="true"><u></u></i>
+  <button id="brakeBtn" class="pedal" aria-label="Brake">Brake</button>
+  <button id="gasBtn" class="pedal" aria-label="Gas">Gas</button>
+</div>
+
+<p id="osm" hidden><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Data from OpenStreetMap</a></p>
+
+<div id="mapWarn" hidden role="alert">
+  <span id="mapWarnText"></span>
+  <button id="warnRetry">Try again</button>
+  <button id="warnRelax" class="quiet">Play Relax mode</button>
+</div>
+
+<div id="loading" hidden>
+  <div class="card">
+    <h2 id="loadH">Loading the map…</h2>
+    <p id="loadText">Fetching real roads from OpenFreeMap.</p>
+    <div id="loadBtns" hidden>
+      <button id="loadRetry" class="primary">Try again</button>
+      <button id="loadPlace">Choose another place</button>
+      <button id="loadRelax">Play Relax mode</button>
+    </div>
+  </div>
 </div>
 
 <div id="photoBar" hidden>
@@ -46,19 +78,97 @@
   <button id="photoDone" class="quiet">Back to the road</button>
 </div>
 
+<dialog id="menu" aria-labelledby="menuH">
+  <h2 id="menuH">Paused</h2>
+  <div class="grid">
+    <button id="resume" class="primary">Keep driving</button>
+    <button id="rescueMenu">Back to the road</button>
+    <button id="mapBtn" hidden>Map</button>
+    <button id="runMenu" hidden>Chai run</button>
+    <button id="trialBtn" hidden>Timed drive</button>
+    <button id="goalsBtn">Goals</button>
+    <button id="garageBtn">Garage</button>
+    <button id="albumBtn">Album <b id="count">0/8</b></button>
+    <button id="photoBtn">Photo mode</button>
+    <button id="shareBtn">Share this place</button>
+    <button id="placeBtn" hidden>Change place</button>
+    <button id="radioBtn">Radio: off</button>
+    <button id="camBtn">View: behind</button>
+    <button id="hornBtn">Horn</button>
+    <button id="muteBtn" aria-pressed="false">Sound: on</button>
+    <button id="vibeBtn" aria-pressed="true">Vibration: on</button>
+    <button id="fullBtn" hidden>Full screen</button>
+    <button id="autoBtn" aria-pressed="false">Let the car drive</button>
+  </div>
+  <fieldset id="controls">
+    <legend>How you steer</legend>
+    <label><input type="radio" name="controls" value="thumb"> Thumb: slide on the left side, pedals on the right</label>
+    <label><input type="radio" name="controls" value="tilt"> Tilt: turn the phone like a wheel</label>
+    <label><input type="radio" name="controls" value="auto"> Auto gas: you steer, the car keeps going</label>
+    <p id="tiltRow" hidden><button id="calBtn">Calibrate tilt</button> <span id="tiltNote"></span></p>
+  </fieldset>
+  <label class="pick">Graphics
+    <select id="quality"><option value="auto">Automatic</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+  </label>
+  <details id="about">
+    <summary>About</summary>
+    <p><a href="https://ritesh-dhekane.github.io/fun">Vibe coded by Ritesh</a></p>
+    <p>Keys: arrows or WASD drive, space brakes, H horn, C view, R radio, P photo, T let the car drive, Esc menu, B back to the road. A gamepad works too.</p>
+    <p>Real roads: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> tiles, <a href="https://openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a>, data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
+    <p>Built with three.js. Type: Fraunces by Undercase Type (OFL). All sound is synthesised in your browser.</p>
+    <p><a id="newRoad" href="./">Drive a new road</a></p>
+  </details>
+</dialog>
+
+<dialog id="places" aria-labelledby="placesH">
+  <h2 id="placesH">Real roads</h2>
+  <p>Drive on real streets and deliver chai for coins. The map is free data from OpenStreetMap, shown as simple blocks. It needs the internet.</p>
+  <ul id="driveList"></ul>
+  <div class="row">
+    <button id="geoBtn">Use my location</button>
+    <small id="geoNote">Your position is used only to choose which map tiles to load. It is not saved.</small>
+  </div>
+  <form id="pasteForm" class="row">
+    <label for="pasteIn">Or paste a Google Maps link or coordinates</label>
+    <input id="pasteIn" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://www.google.com/maps/@18.52,73.84,17z  or  18.5236, 73.8410">
+    <button id="pasteGo" class="primary">Drive here</button>
+  </form>
+  <p id="placeMsg" role="status"></p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<dialog id="bigmap" aria-labelledby="bigH">
+  <h2 id="bigH">Map <small id="bigName"></small></h2>
+  <canvas id="big" width="900" height="900" aria-label="Map around the car, north at the top"></canvas>
+  <div class="row"><button id="zoomIn">Zoom in</button><button id="zoomOut">Zoom out</button><span id="bigNote">Only the part of the map already loaded is drawn.</span></div>
+  <form method="dialog"><button class="primary">Back to the drive</button></form>
+</dialog>
+
+<dialog id="goals" aria-labelledby="goalsH">
+  <h2 id="goalsH">Goals</h2>
+  <p id="goalCoins"></p>
+  <h3>Streets explored, and best times</h3>
+  <ul id="goalPlaces" class="plain"></ul>
+  <h3>Road postcards</h3>
+  <ul id="goalCards" class="plain"></ul>
+  <p class="fine">Saved only in this browser. Progress and the Relax album are separate.</p>
+  <div class="row"><button id="resetBtn">Reset progress</button></div>
+  <form method="dialog"><button class="primary">Close</button></form>
+</dialog>
+
+<dialog id="garage" aria-labelledby="garageH">
+  <h2 id="garageH">Garage</h2>
+  <p id="garageCoins"></p>
+  <ul id="garageList"></ul>
+  <form method="dialog"><button class="primary">Close</button></form>
+</dialog>
+
 <dialog id="album" aria-labelledby="albumH">
   <h2 id="albumH">Postcards</h2>
   <p>Places you find on the road end up here.</p>
   <ul id="cards"></ul>
   <form method="dialog"><button>Close</button></form>
 </dialog>
-
-<div id="about" popover>
-  <p><a href="https://ritesh-dhekane.github.io/fun">Vibe coded by Ritesh</a></p>
-  <p>Keys: arrows or WASD drive, H horn, C view, R radio, P photo, T auto.</p>
-  <p>Built with three.js. Type: Fraunces by Undercase Type (OFL). All sound is synthesised in your browser.</p>
-  <p><a id="newRoad" href="./">Drive a new road</a></p>
-</div>
-</main>
+</main>
 </body>
 </html>
